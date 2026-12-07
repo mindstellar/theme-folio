@@ -472,7 +472,7 @@ a:hover { color: var(--link-hover); }
 
 /* ----------------------------------------------------------------- forms -- */
 
-label { display: block; font-size: var(--step--1); font-weight: 600; margin-block-end: .375rem; color: var(--ink-soft); }
+label, .oe-item-field__label { display: block; font-size: var(--step--1); font-weight: 600; margin-block-end: .375rem; color: var(--ink-soft); }
 
 input, select, textarea {
   font: inherit;
@@ -515,6 +515,29 @@ input:user-invalid + .hint { color: var(--stop); }
 /* Core stacks a currency select under the price input; they are one control. */
 .field > :is(input, select) + :is(input, select) { margin-block-start: .5rem; }
 .hint { display: block; font-size: var(--step--1); color: var(--ink-muted); margin-block-start: .375rem; }
+
+/* Fields core prints from Listing basics: its help line, Required mark and currency label, and two half-width fields to a row on wide screens. */
+.osc-field-help { margin: .375rem 0 0; font-size: var(--step--1); color: var(--ink-muted); }
+.req, .oe-item-field__req { margin-inline-start: .25em; color: var(--stop); font-weight: 700; }
+#item-post .oe-item-field { margin-block-end: 1.125rem; }
+#item-post .oe-item-field > :is(input, select) + :is(input, select) { margin-block-start: .5rem; }
+#item-post .oe-item-field--price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 8rem); gap: 0 .5rem; align-items: start; }
+#item-post .oe-item-field--price > :is(label, .osc-field-help, .oe-field-error) { grid-column: 1 / -1; }
+#item-post .oe-item-field--price > input { grid-row: 2; }
+#item-post .oe-item-field--price > select { grid-row: 2; margin-block-start: 0; }
+#item-post .oe-sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+#item-post label.oe-item-field__check { display: flex; gap: .625rem; align-items: center; margin-block-start: .625rem; font-size: var(--step-0); font-weight: 400; color: var(--ink); }
+/* Core prints each group of the post form as a fieldset; its legend is set as a section head. */
+#item-post .oe-item-form__group { min-inline-size: 0; margin: 2.5rem 0 0; padding: 0; border: 0; }
+#item-post .oe-item-form__legend {
+  inline-size: 100%; margin: 0 0 1.125rem; padding: 0 0 .5rem; border-block-end: 1px solid var(--rule-mid);
+  font-size: var(--step-1); font-weight: 620; letter-spacing: -.006em; line-height: 1.18; color: var(--ink);
+}
+@media (min-width: 641px) {
+  #item-post .oe-item-form__group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+  #item-post .oe-item-form__group > * { grid-column: 1 / -1; min-inline-size: 0; }
+  #item-post .oe-item-form__group > .oe-item-field--half { grid-column: auto; }
+}
 
 .actions { display: flex; flex-wrap: wrap; gap: .875rem; align-items: center; margin-block-start: 1.5rem; }
 

@@ -4,8 +4,8 @@ A small classifieds theme that puts type first. It uses native HTML elements, on
 
 ## Requirements
 
-- Shopclass 7.0.0 or later
-- PHP 8.0 or later
+- Shopclass 7.2.0 or later
+- PHP 8.2 or later
 - No plugins needed.
 
 ## Install
