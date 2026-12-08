@@ -80,6 +80,11 @@ $html = $run(['words' => ['title' => ['label' => 'Headline'], 'description' => [
 $pin('the saved label replaces the default', ['Headline', 'Description'], array_slice($labels($html), 0, 2));
 $pin('the help line is printed', true, str_contains($html, 'id="descriptionen_US-help">Say what it is.'));
 
+$keys = ['captchaProvider' => 'turnstile', 'turnstileSiteKey' => 'site', 'turnstileSecretKey' => 'secret'];
+$pin('the captcha shows only when core asks for it on a new listing', [true, false], [
+    str_contains($run(['prefs' => $keys + ['enabled_recaptcha_items' => '1']]), 'cf-turnstile'), str_contains($run(['prefs' => $keys + ['enabled_recaptcha_items' => '0']]), 'cf-turnstile'),
+]);
+
 if ($fail) {
     fwrite(STDERR, "FAIL\n  " . implode("\n  ", $fail) . "\n");
     exit(1);

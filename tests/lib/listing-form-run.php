@@ -8,7 +8,7 @@
 /**
  * Runs Folio's item-post.php against the real core field helpers on a scratch database and prints the page as JSON.
  * Usage: SHOPCLASS_CORE=/path/to/shopclass/ php tests/lib/listing-form-run.php '<json>'
- *   json: words {field: {label, help}}, rules {field: {mode, width}}, order [field names], logged (true for a signed-in poster)
+ *   json: words {field: {label, help}}, rules {field: {mode, width}}, order [field names], prefs {name: value}, logged (true for a signed-in poster)
  */
 
 error_reporting(E_ALL & ~E_DEPRECATED);
@@ -57,6 +57,9 @@ osc_reset_preferences();
 osc_set_preference('language', 'en_US');
 osc_set_preference('enableField#f_price@items', '1');
 osc_set_preference('enableField#images@items', '1');
+foreach ((array) ($case['prefs'] ?? []) as $name => $value) {
+    osc_set_preference($name, $value);
+}
 if (!empty($case['logged'])) {
     View::getInstance()->_exportVariableToView('_loggedUser', ['pk_i_id' => 1, 'b_enabled' => 1, 'b_active' => 1, 's_name' => 'Ann', 's_email' => 'ann@example.test']);
 }

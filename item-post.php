@@ -39,6 +39,10 @@ osc_get_header();
 
         <?php osc_item_form_fields($folio_args); ?>
 
+        <?php if (osc_recaptcha_items_enabled() && osc_captcha_enabled()) { ?>
+            <div class="field"><?php osc_show_captcha('item_post'); ?></div>
+        <?php } ?>
+
         <div class="actions">
             <button class="btn" type="submit"><?php echo $folio_edit
                 ? osc_esc_html(__('Save changes', 'folio'))
