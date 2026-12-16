@@ -27,6 +27,7 @@ if (!defined('ABS_PATH')) {
 <?php // Core 7.0 has no contact form helper, so the theme draws its own. ?>
 <form action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="post"
       <?php if (osc_item_attachment()) { echo 'enctype="multipart/form-data"'; } ?>>
+    <?php echo osc_language_field(); ?>
     <input type="hidden" name="action" value="contact_post">
     <input type="hidden" name="page" value="item">
     <input type="hidden" name="id" value="<?php echo (int) osc_item_id(); ?>">
