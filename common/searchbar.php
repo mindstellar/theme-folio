@@ -24,6 +24,7 @@ View::getInstance()->_erase('folio_search_band');
 <search>
     <form action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get" role="search"
           class="searchbar<?php echo $folio_band ? ' searchbar-band' : ''; ?>">
+        <?php echo osc_language_field(); ?>
         <input type="hidden" name="page" value="search">
 
         <?php

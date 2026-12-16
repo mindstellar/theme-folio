@@ -48,6 +48,7 @@ $labels = static function (string $html): array {
 };
 
 $html = $run();
+$pin('the listing form keeps the language once', 1, substr_count($html, 'name=lang value=es'));
 $pin('core prints the fields in its order', ['title', 'description', 'price', 'photos', 'location', 'city_area', 'address', 'contact_name', 'contact_email', 'contact_phone'], $order($html));
 $pin('core prints the three groups with their legends', ['General information', 'Listing location', 'Your contact information'], $legends($html));
 $pin('the theme prints no heading of its own in the form', 0, preg_match_all('#<h[2-6]#', explode('id="item-post"', $html)[1] ?? ''));

@@ -15,6 +15,6 @@ osc_get_header();
     <div class="ruled"><h1><?php _e('That page is not here', 'folio'); ?></h1></div>
     <p><?php _e('The listing may have been sold and removed, or the address may be mistyped.', 'folio'); ?></p>
     <?php osc_current_web_theme_path('common/searchbar.php'); ?>
-    <p><a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Back to the home page', 'folio'); ?></a></p>
+    <p><a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to the home page', 'folio'); ?></a></p>
 </div>
 <?php osc_get_footer(); ?>

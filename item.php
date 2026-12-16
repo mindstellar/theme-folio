@@ -64,7 +64,7 @@ if ($folio_seller > 0 && osc_prepare_user_info()) {
         // visitor can climb to the section, the aisle, or the whole catalogue. ?>
         <?php
         $folio_crumbs = array(
-            array('url' => osc_base_url(), 'name' => __('Home', 'folio')),
+            array('url' => osc_home_url(), 'name' => __('Home', 'folio')),
             array('url' => folio_browse_all_url(), 'name' => __('All listings', 'folio')),
         );
         foreach (folio_category_trail((int) osc_item_category_id()) as $folio_step) {
@@ -263,6 +263,7 @@ if ($folio_seller > 0 && osc_prepare_user_info()) {
             <details class="report">
                 <summary><?php _e('Report this listing', 'folio'); ?></summary>
                 <form action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="post">
+                    <?php echo osc_language_field(); ?>
                     <input type="hidden" name="page" value="item">
                     <input type="hidden" name="action" value="mark">
                     <input type="hidden" name="id" value="<?php echo (int) osc_item_id(); ?>">

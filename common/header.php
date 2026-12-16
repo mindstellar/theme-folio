@@ -49,7 +49,7 @@ $folio_logo = osc_settings_image_url('folio', 'logo');
 ?>
 <header class="masthead">
     <div class="spine masthead-bar">
-        <a class="wordmark" href="<?php echo osc_esc_html(osc_base_url()); ?>">
+        <a class="wordmark" href="<?php echo osc_esc_html(osc_home_url()); ?>">
             <?php if ($folio_logo !== '') { ?>
                 <img src="<?php echo osc_esc_html($folio_logo); ?>" alt="<?php echo osc_esc_html(osc_page_title()); ?>">
             <?php } else { ?>
