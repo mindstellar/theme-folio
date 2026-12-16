@@ -17,6 +17,7 @@ define('FOLIO_VERSION', '0.8.0');
 /** Kept in step with the --navy token default at the top of style.css. */
 define('FOLIO_DEFAULT_NAVY', '#1b2c5e');
 
+require_once __DIR__ . '/inc/url.php';
 require_once __DIR__ . '/inc/text.php';
 
 /**

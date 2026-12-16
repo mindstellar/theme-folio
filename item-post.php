@@ -30,7 +30,7 @@ osc_get_header();
 
     <form name="item" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="post"
           enctype="multipart/form-data" id="item-post">
-        <?php echo osc_language_field(); ?>
+        <?php echo folio_language_field(); ?>
         <?php ItemForm::route_hidden(); ?>
 
         <div class="field">

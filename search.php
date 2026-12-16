@@ -106,7 +106,7 @@ if (osc_search_price_min() !== '' && osc_search_price_max() !== '') {
             $folio_crumbs = folio_category_trail($folio_cat);
             array_pop($folio_crumbs); ?>
             <nav class="crumbs" aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'folio')); ?>">
-                <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'folio'); ?></a>
+                <a href="<?php echo osc_esc_html(folio_home_url()); ?>"><?php _e('Home', 'folio'); ?></a>
                 <span aria-hidden="true">&rsaquo;</span>
                 <a href="<?php echo osc_esc_html(folio_browse_all_url()); ?>"><?php _e('All listings', 'folio'); ?></a>
                 <?php foreach ($folio_crumbs as $folio_step) { ?>
@@ -321,7 +321,7 @@ if (osc_search_price_min() !== '' && osc_search_price_max() !== '') {
         <details<?php echo osc_search_price_min() !== '' || osc_search_price_max() !== '' ? ' open' : ''; ?>>
             <summary><?php _e('Price', 'folio'); ?></summary>
             <form action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get">
-                <?php echo osc_language_field(); ?>
+                <?php echo folio_language_field(); ?>
                 <input type="hidden" name="page" value="search">
                 <input type="hidden" name="sPattern" value="<?php echo osc_esc_html($folio_pattern); ?>">
                 <input type="hidden" name="sCity" value="<?php echo osc_esc_html(osc_search_city()); ?>">
