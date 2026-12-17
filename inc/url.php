@@ -21,3 +21,15 @@ function folio_language_field(): string
 {
     return function_exists('osc_language_field') ? osc_language_field() : '';
 }
+
+function folio_item_contact_url(int $itemId): string
+{
+    if (function_exists('osc_core_url')) {
+        $url = osc_core_url('item_contact', array('id' => $itemId));
+        if ($url !== '') {
+            return $url;
+        }
+    }
+
+    return osc_base_url(true) . '?page=item&action=contact&id=' . $itemId;
+}

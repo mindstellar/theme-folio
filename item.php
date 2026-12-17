@@ -218,7 +218,7 @@ if ($folio_seller > 0 && osc_prepare_user_info()) {
                 <?php // A link first, so it works with no script and no <dialog>
                 // support; footer.php upgrades it to open the dialog in place. ?>
                 <a class="btn btn-block" data-folio-dialog="folio-contact"
-                   href="<?php echo osc_esc_html(osc_base_url(true) . '?page=item&amp;action=contact&amp;id=' . (int) osc_item_id()); ?>">
+                   href="<?php echo osc_esc_html(folio_item_contact_url((int) osc_item_id())); ?>">
                     <?php _e('Contact the seller', 'folio'); ?>
                 </a>
                 <?php } ?>
