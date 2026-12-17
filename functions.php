@@ -40,7 +40,14 @@ osc_add_theme_support('chrome', array(
  * names the current search on a results page, which is what a reader subscribing
  * from there expects to get.
  */
-osc_add_theme_support('head', array('feed' => false));
+osc_add_theme_support('head', array(
+    'feed'  => false,
+    'image' => static function () {
+        $logo = (string) osc_settings_image_url('folio', 'logo');
+
+        return preg_match('/\.svg$/i', (string) parse_url($logo, PHP_URL_PATH)) ? '' : $logo;
+    },
+));
 
 /**
  * Folio styles core's own pages and the comments block in style.css, so core's
