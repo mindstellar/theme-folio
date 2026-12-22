@@ -1319,7 +1319,7 @@ dialog::backdrop { background: rgb(10 14 26 / .55); }
   .oe-page .oe-account > * { min-inline-size: 0; }
   .oe-page .oe-account-main > :last-child { margin-block-end: 0; }
   .oe-page .oe-account-nav ul { list-style: none; margin: 0; padding: 0; }
-  .oe-page .oe-account-nav a { display: block; padding: .5rem .625rem; margin-inline: -.625rem; text-decoration: none; color: inherit; }
+  .oe-page .oe-account-nav a { text-decoration: none; }
   .oe-page .flashmessage { border: 1px solid var(--rule); border-radius: var(--radius); padding: .75rem 1rem; margin: 0 0 1.25rem; }
   .oe-page .flashmessage > :last-child { margin-block-end: 0; }
   .oe-page .oe-list { list-style: none; margin: 0; padding: 0; }
@@ -1474,9 +1474,10 @@ dialog::backdrop { background: rgb(10 14 26 / .55); }
 }
 .oe-page .oe-account-nav-toggle { display: none; }
 .oe-page .oe-account-nav-menu { position: relative; display: flex; flex-wrap: wrap; gap: 0 .25rem; border-block-end: 1px solid var(--rule); }
-.oe-page .oe-account-nav-menu::details-content,
+.oe-page .oe-account-nav-menu::details-content { display: contents; }
 .oe-page .oe-account-nav-section,
 .oe-page .oe-account-nav ul { display: contents; }
+.oe-page .oe-account-nav li { display: inline-block; }
 .oe-page .oe-account-nav a {
   display: flex; align-items: center; gap: .5rem;
   padding: .5rem .75rem; margin-inline: 0; color: var(--ink-soft);
@@ -1497,10 +1498,10 @@ dialog::backdrop { background: rgb(10 14 26 / .55); }
     border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
   }
   .oe-page .oe-account-nav-menu[open] > .oe-account-nav-toggle::after { transform: rotate(-135deg); }
+  .oe-page .oe-account-nav-menu::details-content { display: block; }
   .oe-page .oe-account-nav-menu,
-  .oe-page .oe-account-nav-menu::details-content,
   .oe-page .oe-account-nav-section,
-  .oe-page .oe-account-nav ul { display: block; }
+  .oe-page .oe-account-nav :is(ul, li) { display: block; }
   .oe-page .oe-account-nav-menu { border-block-end: 0; }
   .oe-page .oe-account-nav-heading {
     position: static; inline-size: auto; block-size: auto; clip-path: none;
