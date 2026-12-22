@@ -410,7 +410,7 @@ a:hover { color: var(--link-hover); }
    current language is marked rather than removed, to keep the row from
    reflowing as it changes. */
 /* Outranks `.colophon nav`, which lays the footer's link columns out as a grid. */
-.colophon .colophon-langs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-inline-start: auto; flex: none; }
+.colophon .colophon-langs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-inline-start: auto; flex: 0 1 auto; }
 .colophon .colophon-langs a[aria-current] { color: var(--ink-onnavy); text-decoration: none; cursor: default; }
 
 /* Widget zones. The markup inside is written in the admin, not here, so each
@@ -1468,21 +1468,44 @@ dialog::backdrop { background: rgb(10 14 26 / .55); }
 }
 .oe-page .oe-account > .oe-account-nav { grid-area: nav; }
 .oe-page .oe-account > .oe-account-main { grid-area: main; }
-.oe-page .oe-account-nav > h2 {
+.oe-page .oe-account-nav h2,
+.oe-page .oe-account-nav-heading {
   position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.oe-page .oe-account-nav ul {
-  display: flex; flex-wrap: wrap; gap: 0 .25rem; border-block-end: 1px solid var(--rule);
-}
+.oe-page .oe-account-nav-toggle { display: none; }
+.oe-page .oe-account-nav-menu { position: relative; display: flex; flex-wrap: wrap; gap: 0 .25rem; border-block-end: 1px solid var(--rule); }
+.oe-page .oe-account-nav-menu::details-content,
+.oe-page .oe-account-nav-section,
+.oe-page .oe-account-nav ul { display: contents; }
 .oe-page .oe-account-nav a {
+  display: flex; align-items: center; gap: .5rem;
   padding: .5rem .75rem; margin-inline: 0; color: var(--ink-soft);
   border-radius: 0; border-block-end: 2px solid transparent; margin-block-end: -1px;
 }
+.oe-page .oe-nav-icon { flex: none; }
 .oe-page .oe-account-nav a:hover { color: var(--ink); text-decoration: none; }
 .oe-page .oe-account-nav [aria-current] { border-block-end-color: var(--navy-edge); color: var(--ink); font-weight: 600; }
 @media (max-width: 899px) {
-  .oe-page .oe-account-nav ul { flex-wrap: nowrap; overflow-x: auto; }
-  .oe-page .oe-account-nav a { white-space: nowrap; }
+  .oe-page .oe-account-nav-toggle {
+    display: flex; align-items: center; gap: .5rem; padding: .625rem .75rem; cursor: pointer; list-style: none;
+    border: 1px solid var(--rule); border-radius: var(--radius);
+  }
+  .oe-page .oe-account-nav-toggle::-webkit-details-marker { display: none; }
+  .oe-page .oe-account-nav-toggle > span { color: var(--ink-soft); }
+  .oe-page .oe-account-nav-toggle::after {
+    content: ""; margin-inline-start: auto; inline-size: .5rem; block-size: .5rem;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .oe-page .oe-account-nav-menu[open] > .oe-account-nav-toggle::after { transform: rotate(-135deg); }
+  .oe-page .oe-account-nav-menu,
+  .oe-page .oe-account-nav-menu::details-content,
+  .oe-page .oe-account-nav-section,
+  .oe-page .oe-account-nav ul { display: block; }
+  .oe-page .oe-account-nav-menu { border-block-end: 0; }
+  .oe-page .oe-account-nav-heading {
+    position: static; inline-size: auto; block-size: auto; clip-path: none;
+    margin: 1rem .75rem .25rem; font-size: .8125rem; color: var(--ink-soft);
+  }
 }
 
 /* A listing in an account list is the same record as one in the index: a ruled
